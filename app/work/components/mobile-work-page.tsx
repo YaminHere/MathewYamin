@@ -43,15 +43,22 @@ export default function MobileWorkPage({
   const [activeIndex, setActiveIndex] = useState(0);
 
   const filteredProjects = useMemo(() => {
-    if (activeCategory === "all") return projects;
+  const filtered =
+    activeCategory === "all"
+      ? projects
+      : projects.filter((project) =>
+          project.classifications.some(
+            (classification) =>
+              classification.toLowerCase() === activeCategory
+          )
+        );
 
-    return projects.filter((project) =>
-      project.classifications.some(
-        (classification) =>
-          classification.toLowerCase() === activeCategory
-      )
-    );
-  }, [projects, activeCategory]);
+  return [...filtered].sort(
+    (a, b) =>
+      Number(Boolean(b.homepage?.featured)) -
+      Number(Boolean(a.homepage?.featured))
+  );
+}, [projects, activeCategory]);
 
   const handleCategoryChange = (category: string) => {
     setActiveCategory(category);
