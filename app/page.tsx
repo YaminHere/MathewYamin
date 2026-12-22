@@ -39,6 +39,12 @@ export default function HomePage() {
     setThemeReady(true);
   }, []);
 
+  useEffect(() => {
+  if (!themeReady) return;
+  document.documentElement.classList.toggle("dark", dark);
+}, [dark, themeReady]);
+
+
   const toggleTheme = () => {
     setDark((prev) => {
       const next = !prev;
@@ -49,11 +55,16 @@ export default function HomePage() {
 
   // Load tracks dynamically from public/audio/
   useEffect(() => {
-    fetch("/api/tracks")
-      .then((res) => res.json())
-      .then((data: Track[]) => setTracks(data))
-      .catch(() => triggerToast("Could not load audio tracks"));
-  }, []);
+  fetch("/api/tracks")
+    .then(async (res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    })
+    .then((data: Track[]) => {
+      if (Array.isArray(data)) setTracks(data);
+    })
+    .catch(() => triggerToast("Could not load audio tracks"));
+}, []);
 
   const currentTrack = tracks[trackIndex];
 
