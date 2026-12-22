@@ -19,7 +19,10 @@ export function LayoutShell({
   pathname.startsWith("/work/") &&
   pathname !== "/work";
 
-  if (isCanvasPage || isProjectPage) {
+  // On the root landing page, skip header/footer for a clean full-width CTA
+  const isRootLanding = pathname === "/";
+
+  if (isCanvasPage || isProjectPage || isRootLanding) {
     return <>{children}</>;
   }
 

@@ -5,7 +5,12 @@ import { ThemeProvider } from 'next-themes'
 import { LoadingScreen } from './loading-screen'
 import { CustomCursor } from '@/components/ui/custom-cursor'
 
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Geist, Geist_Mono, Bricolage_Grotesque } from 'next/font/google'
+
+const bricolage = Bricolage_Grotesque({
+  variable: '--font-bricolage',
+  subsets: ['latin'],
+})
 
 const geist = Geist({
   variable: '--font-geist',
@@ -38,7 +43,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         suppressHydrationWarning
-        className={`${geist.variable} ${geistMono.variable} bg-white tracking-tight antialiased dark:bg-zinc-950`}
+        className={`${geist.variable} ${geistMono.variable} ${bricolage.variable} bg-white tracking-tight antialiased dark:bg-zinc-950`}
       >
         <LoadingScreen />
 
@@ -50,7 +55,7 @@ export default function RootLayout({
         >
           <CustomCursor />
 
-          <div className="flex min-h-screen w-full flex-col font-[family-name:var(--font-inter-tight)]">
+          <div className="flex min-h-screen w-full flex-col font-[family-name:var(--font-bricolage)]">
             <LayoutShell>{children}</LayoutShell>
           </div>
         </ThemeProvider>
