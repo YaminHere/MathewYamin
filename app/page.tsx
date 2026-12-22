@@ -346,21 +346,17 @@ export default function HomePage() {
         <div className="relative col-start-2 row-start-1 overflow-hidden">
           {/* Duplicated Hero Portrait */}
           <div className="pointer-events-none absolute right-0 bottom-0 z-0 h-full w-[320px]">
-            <Image
-              src="/profile.png"
-              alt=""
-              aria-hidden="true"
-              fill
-              className={`origin-bottom-right scale-[1.0] object-contain object-right-bottom opacity-100 transition-all duration-300 ${
-                dark ? "brightness-95 contrast-105" : "contrast-105"
-              }`}
-              style={{
-                maskImage:
-                  "linear-gradient(to bottom, black 78%, transparent 100%)",
-                WebkitMaskImage:
-                  "linear-gradient(to bottom, black 78%, transparent 100%)",
-              }}
-            />
+            <img
+  src="/profile.png"
+  alt="Mathew Yamin"
+  className={`origin-bottom-right h-full w-full scale-[1.0] object-contain object-right-bottom opacity-100 transition-all duration-300 ${
+    dark ? "brightness-95 contrast-105" : "contrast-105"
+  }`}
+  style={{
+    maskImage: "linear-gradient(to bottom, black 78%, transparent 100%)",
+    WebkitMaskImage: "linear-gradient(to bottom, black 78%, transparent 100%)",
+  }}
+/>
           </div>
 
           {/* Name, Bio & Location */}
