@@ -14,6 +14,9 @@ import { optimizeImage } from "@/lib/image-optimizer";
 import Link from "next/link";
 import MobileWorkPage from "./components/mobile-work-page";
 
+
+import type { CanvasProject } from "./project-library";
+
 type ProjectFrame = {
   id: string;
   title: string;
@@ -556,11 +559,18 @@ const sizeB =
   return positions;
 };
 
+type WorkPageProps = {
+  isAdmin?: boolean;
+  initialProjects?: CanvasProject[];
+  from?: string;
+};
+
 export default function WorkPage({
-  isAdmin,
-}: {
-  isAdmin: boolean;
-}) {
+  isAdmin = false,
+  initialProjects,
+  from,
+}: WorkPageProps) {
+  
   const searchParams =
     useSearchParams();
     const router = useRouter();
