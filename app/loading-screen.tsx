@@ -39,7 +39,15 @@ export function LoadingScreen() {
     }, [])
 
     return (
-        <AnimatePresence>
+        <AnimatePresence
+            onExitComplete={() => {
+                document.documentElement.dataset.homepageLoadingComplete = "true";
+
+                window.dispatchEvent(
+                    new Event("homepage-loading-complete")
+                );
+            }}
+            >
             {isLoading && (
                 <motion.div
                     initial={{ opacity: 1 }}

@@ -1,5 +1,26 @@
 @import 'tailwindcss';
 
+/* Homepage swarm: preserve layout while targets are being constructed. */
+html[data-homepage-swarm="building"] .swarm-stage [data-swarm-part],
+html[data-homepage-swarm="building"] .swarm-stage [data-swarm="title"],
+html[data-homepage-swarm="building"] .swarm-stage [data-swarm="description"],
+html[data-homepage-swarm="building"] .swarm-stage [data-swarm="location"] {
+  visibility: hidden;
+}
+
+html[data-homepage-swarm="building"] .swarm-stage [data-swarm="navigation"] {
+  visibility: hidden;
+}
+
+html[data-homepage-swarm="building"] .swarm-stage [data-swarm="navigation"] .swarm-constructed {
+  visibility: visible;
+}
+
+/* A completed construction remains visible. */
+html[data-homepage-swarm="building"] .swarm-stage .swarm-constructed {
+  visibility: visible;
+}
+
 @plugin '@tailwindcss/typography';
 @custom-variant dark (&:is(.dark *));
 
@@ -63,3 +84,4 @@
     cursor: none !important;
   }
 }
+

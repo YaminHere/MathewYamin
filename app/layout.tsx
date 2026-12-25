@@ -46,6 +46,23 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+  <head>
+    <script
+      dangerouslySetInnerHTML={{
+        __html: `
+          if (
+            window.location.pathname === "/" &&
+            !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ) {
+            document.documentElement.setAttribute(
+              "data-homepage-swarm",
+              "building"
+            );
+          }
+        `,
+      }}
+    />
+  </head>
       <body
         suppressHydrationWarning
         className={`${geist.variable} ${geistMono.variable} ${bricolage.variable} ${inter.variable} bg-white tracking-tight antialiased dark:bg-zinc-950`}
